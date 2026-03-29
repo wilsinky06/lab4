@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{presentation/fragments :: head}"></head>
+
+<body>
+<header th:replace="~{presentation/fragments :: header}"></header>
+<nav th:replace="~{presentation/fragments :: nav}"></nav>
+
+<main>
+    <div class="w75">
+
+        <!-- ════════════════════════════════════════════════════════════════
+             SECCIÓN 1: DOCUMENTOS
+             Permite seleccionar un Tipo y filtrar la lista de documentos
+        ════════════════════════════════════════════════════════════════ -->
+        <div class="seccion-documentos">
+
+            <div class="section-titulo">DOCUMENTOS</div>
+
+            <!-- Mensaje de instrucción -->
+            <div class="info-mensaje">
+                &#9432; Por favor seleccione el tipo de documento que desee y luego
+                presione "Ir". Una vez elegido el documento, por favor presione
+                el botón de agregar.
+            </div>
+
+            <!-- Formulario de filtro por tipo -->
+            <!--
+                POST /presentation/documentos/filtrar
+                Envía el tipoId seleccionado al controller
+                El controller lo guarda en sesión y hace redirect a /show
+            -->
+            <form action="/presentation/documentos/filtrar" method="post">
+                <div class="filtro-fila">
+                    <label>Tipo de Documento</label>
+
+                    <!--
+                        th:each recorre la lista "tipos" que viene del controller
+                        th:selected marca el que estaba seleccionado antes (viene de sesión)
+                    -->
+                    <select name="tipoId">
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="t : ${tipos}"
+                                th:value="${t.id}"
+                                th:text="${t.nombre}"
+                                th:selected="${t.id == tipoSeleccionado}">
+                        </option>
+                    </select>
+
+                    <input type="submit" value="Ir" class="button"/>
+                </div>
+            </form>
+
+            <!-- Lista de documentos filtrados -->
+            <!--
+                Solo se muestra si documentosList no es null
+                (el controller solo la pone en el modelo si hay un tipo seleccionado)
+            -->
+            <div th:if="${documentosList != null}">
+                <table class="tabla-documentos">
+                    <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Precio</th>
+                        <th>Agregar</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!--
+                        th:each recorre documentosList
+                        d.descripcion, d.precio vienen de los getters de Documento.java
+                    -->
+                    <tr th:each="d : ${documentosList}">
+                        <td th:text="${d.descripcion}"></td>
+                        <td th:text="${d.precio}"></td>
+                        <td>
+                            <!--
+                                Enlace GET que llama a /agregar/{id}
+                                El controller llama a service.agregarDocumento() y hace redirect
+                                NO usa JavaScript — usa un simple enlace href
+                            -->
+                            <a th:href="@{/presentation/documentos/agregar/{id}(id=${d.id})}">
+                                <img src="/images/agregar.png" alt="Agregar" title="Agregar a mis documentos"/>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+        <!-- fin sección DOCUMENTOS -->
+
+
+        <!-- ════════════════════════════════════════════════════════════════
+             SECCIÓN 2: MIS DOCUMENTOS
+             Muestra los documentos que el usuario ya agregó (tabla Linea en BD)
+             Persisten entre sesiones porque están guardados en la base de datos
+        ════════════════════════════════════════════════════════════════ -->
+        <div class="seccion-mis-documentos">
+
+            <div class="section-titulo">MIS DOCUMENTOS</div>
+
+            <!-- Mensaje de instrucción -->
+            <div class="info-mensaje">
+                &#9432; Este es el detalle de sus documentos. Recuerde que puede
+                agregar otros o aumentar la cantidad de uno volviendo a agregarlo.
+            </div>
+
+            <table class="tabla-mis-documentos">
+                <thead>
+                <tr>
+                    <th>Descripcion</th>
+                    <th>Monto</th>
+                    <th>Timbres</th>
+                    <th>Cantidad</th>
+                    <th>Monto Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!--
+                    th:each recorre misDocumentos (lista de Linea)
+                    l.documento.descripcion accede al objeto Documento dentro de Linea
+                    l.montoTotal viene del método getMontoTotal() de Linea.java
+                -->
+                <tr th:each="l : ${misDocumentos}">
+                    <td th:text="${l.documento.descripcion}"></td>
+                    <td th:text="${l.documento.monto}"></td>
+                    <td th:text="${l.documento.timbres}"></td>
+                    <td th:text="${l.cantidad}"></td>
+                    <td th:text="${l.montoTotal}"></td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="3"></td>
+                    <td><strong>Total</strong></td>
+                    <!--
+                        Suma todos los montoTotal de las líneas con #aggregates.sum
+                        Si la lista está vacía muestra 0.0
+                    -->
+                    <td class="total-general">
+                        <strong th:text="${totalGeneral}">0.0</strong>
+                    </td>
+                </tr>
+                </tfoot>
+            </table>
+
+        </div>
+        <!-- fin sección MIS DOCUMENTOS -->
+
+    </div>
+</main>
+
+<footer th:replace="~{presentation/fragments :: footer}"></footer>
+</body>
+</html>

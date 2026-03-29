@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- ── HEAD ──────────────────────────────────────────────────────────────── -->
+<head th:fragment="head">
+    <title>Registro Nacional</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css" type="text/css">
+    <link rel="stylesheet" href="/css/menu.css" type="text/css">
+</head>
+
+<!-- ── HEADER ────────────────────────────────────────────────────────────── -->
+<header th:fragment="header">
+    <div class="header-logo">
+        <img class="logo" src="/images/logo.png" alt="Logo Registro Nacional"/>
+    </div>
+    <div class="header-texto">
+        <div class="header-titulo">Registro Nacional</div>
+        <div class="header-subtitulo">República de Costa Rica</div>
+        <div class="header-sistema">Sistema de Certificaciones e Informes Digitales</div>
+    </div>
+    <div class="header-imagen">
+        <img src="/images/banner.png" alt="Banner" class="banner"/>
+    </div>
+</header>
+
+<!-- ── NAV ───────────────────────────────────────────────────────────────── -->
+<!--
+    LÓGICA DEL MENÚ:
+    - INICIO siempre visible
+    - DOCUMENTOS y nombre del usuario solo si hay sesión activa (isAuthenticated)
+    - LOGOUT solo si hay sesión activa
+-->
+<nav th:fragment="nav">
+    <ul class="Menu">
+        <li><a href="/">INICIO</a></li>
+
+        <!-- Solo visible cuando el usuario está autenticado -->
+        <th:block sec:authorize="isAuthenticated()">
+            <li><a href="/presentation/documentos/show">DOCUMENTOS</a></li>
+            <li>
+                <!-- Muestra el nombre del usuario con opción de logout -->
+                <a href="#"><span sec:authentication="name"></span></a>
+                <ul>
+                    <li><a href="/logout">LOGOUT</a></li>
+                </ul>
+            </li>
+        </th:block>
+    </ul>
+</nav>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer th:fragment="footer">
+    <div>
+        Todos los derechos reservados · 2013 · Registro Nacional · San José, Curridabat ·
+        Apartado Postal 523-2010 Curridabat · rnpdigital@rnp.go.cr
+    </div>
+</footer>
+
+</html>

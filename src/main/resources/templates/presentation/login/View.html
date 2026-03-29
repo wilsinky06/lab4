@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{presentation/fragments :: head}"></head>
+
+<body>
+<header th:replace="~{presentation/fragments :: header}"></header>
+<nav th:replace="~{presentation/fragments :: nav}"></nav>
+
+<main>
+    <div class="form w25">
+        <form action="/login" method="post">
+            <div class="section">&#128697; Login</div>
+            <div>
+                <div class="label">Id</div>
+                <div class="field">
+                    <input type="text" name="username" placeholder="Email del usuario"/>
+                </div>
+            </div>
+            <div>
+                <div class="label">Clave</div>
+                <div class="field">
+                    <input type="password" name="password" placeholder="Clave del usuario"/>
+                </div>
+            </div>
+            <div class="section">
+                <input type="submit" value="Ingresar" class="button"/>
+            </div>
+        </form>
+    </div>
+
+    <div th:if="${param.error != null}" class="error">
+        <p>Credenciales incorrectas. Intente de nuevo.</p>
+    </div>
+</main>
+
+<footer th:replace="~{presentation/fragments :: footer}"></footer>
+</body>
+</html>

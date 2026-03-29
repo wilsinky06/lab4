@@ -1,0 +1,70 @@
+/* ── MENÚ HORIZONTAL ───────────────────────────────────────────────────── */
+
+ul.Menu {
+    font-size: 0px; /* elimina espacio entre li inline-block */
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+ul.Menu li {
+    font-size: 14px;
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+}
+
+/* Enlace principal del menú */
+ul.Menu li > a {
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    padding: 6px 16px;
+}
+
+ul.Menu li > a:hover {
+    background-color: #0055aa;
+    color: #ffffff;
+}
+
+/* ── SUBMENÚ ────────────────────────────────────────────────────────────── */
+
+/* Ocultar submenú por defecto */
+ul.Menu li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #003366;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 140px;
+    z-index: 100;
+    border: 1px solid #0055aa;
+}
+
+/* Mostrar submenú al hacer hover sobre el li padre */
+ul.Menu li:hover ul {
+    display: block;
+}
+
+/* Estilo de los items del submenú */
+ul.Menu li ul li {
+    display: block;
+    font-size: 13px;
+}
+
+ul.Menu li ul li a {
+    color: #ccddff;
+    padding: 6px 14px;
+    display: block;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+ul.Menu li ul li a:hover {
+    background-color: #0055aa;
+    color: #ffffff;
+}

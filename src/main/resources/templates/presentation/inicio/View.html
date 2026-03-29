@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{presentation/fragments :: head}"></head>
+
+<body>
+<header th:replace="~{presentation/fragments :: header}"></header>
+<nav th:replace="~{presentation/fragments :: nav}"></nav>
+
+<main class="main-inicio">
+
+    <!-- ── ÁREA DE LOGIN (solo visible si NO hay usuario activo) ────────── -->
+    <!--
+        sec:authorize="isAnonymous()" = solo se muestra si NO hay sesión
+        Cuando el usuario se loguea, este bloque desaparece automáticamente
+    -->
+    <div class="login-lateral" sec:authorize="isAnonymous()">
+        <div class="section">INGRESO PARA USUARIOS REGISTRADOS</div>
+        <form action="/login" method="post">
+            <div class="form-grupo">
+                <div class="label">Correo electrónico</div>
+                <div class="field">
+                    <input type="text" name="username" placeholder="Email del usuario"/>
+                </div>
+            </div>
+            <div class="form-grupo">
+                <div class="label">Contraseña</div>
+                <div class="field">
+                    <input type="password" name="password" placeholder="Clave del usuario"/>
+                </div>
+            </div>
+            <div class="section">
+                <input type="submit" value="Ingresar" class="button"/>
+            </div>
+        </form>
+
+        <!-- Mensaje de error si las credenciales son incorrectas -->
+        <div th:if="${param.error != null}" class="error">
+            <p>Credenciales incorrectas. Intente de nuevo.</p>
+        </div>
+    </div>
+
+    <!-- ── CONTENIDO PRINCIPAL ──────────────────────────────────────────── -->
+    <div class="contenido-inicio">
+
+        <div class="section titulo-seccion">INICIO</div>
+
+        <div class="bienvenida">
+            <p>
+                <strong>Bienvenidos al Sistema de Certificaciones e Informes Digitales
+                    en línea del Registro Nacional</strong>
+            </p>
+        </div>
+
+        <div class="info-bloque">
+            <h3>Nuestra Misión:</h3>
+            <p>
+                "El Registro Nacional de Costa Rica es la Institución Pública, rectora y
+                responsable de la actividad registral y geoespacial; protege los derechos
+                inscritos de personas físicas y jurídicas, ofreciendo servicios de calidad
+                y seguridad jurídica a los usuarios."
+            </p>
+        </div>
+
+        <div class="info-bloque">
+            <h3>Nuestra Visión:</h3>
+            <p>
+                "Fortalecer la seguridad jurídica y el liderazgo en la prestación de
+                servicios calidad e innovadores, en armonía con el ambiente."
+            </p>
+        </div>
+
+        <div class="info-bloque">
+            <h3>Notificaciones</h3>
+            <ul>
+                <li>
+                    Señor usuario: En caso de requerir certificaciones para ser tramitadas
+                    ante el Ministerio de Relaciones Exteriores o para efectos de remates,
+                    deberá solicitarlas en las sedes, central o regional, del Registro Nacional.
+                </li>
+                <li>
+                    Este sistema funciona en forma apropiada en las siguientes tecnologías.
+                    Navegadores: FireFox 4.0 superior, Internet Explorer 7.0 superior,
+                    Google Chrome, Safari 3.x y superior. Sistemas Operativos: Windows 7 o
+                    superior y Apple OS X 10.5 o superior.
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{presentation/fragments :: footer}"></footer>
+</body>
+</html>

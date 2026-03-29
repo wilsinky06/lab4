@@ -1,0 +1,318 @@
+/* ── RESET BÁSICO ──────────────────────────────────────────────────────── */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: #f5f5f5;
+}
+
+/* ── HEADER ────────────────────────────────────────────────────────────── */
+header {
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-bottom: 2px solid #003366;
+}
+
+img.logo {
+    width: 80px;
+    margin-right: 12px;
+}
+
+.header-texto {
+    flex: 1;
+}
+
+.header-titulo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #003366;
+}
+
+.header-subtitulo {
+    font-size: 13px;
+    color: #003366;
+}
+
+.header-sistema {
+    font-size: 11px;
+    color: #0055aa;
+}
+
+img.banner {
+    height: 60px;
+    margin-left: auto;
+}
+
+/* ── NAV ───────────────────────────────────────────────────────────────── */
+nav {
+    background-color: #003366;
+    color: white;
+    padding: 6px 16px;
+    text-align: center;
+}
+
+/* ── FOOTER ────────────────────────────────────────────────────────────── */
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 6px;
+    font-size: 11px;
+}
+
+/* ── MAIN INICIO ───────────────────────────────────────────────────────── */
+/* Página de inicio: login a la izquierda, contenido a la derecha */
+.main-inicio {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    padding-bottom: 60px; /* espacio para el footer fijo */
+}
+
+.login-lateral {
+    width: 220px;
+    min-width: 220px;
+    background-color: #e8f0f8;
+    border: 1px solid #003366;
+    padding: 12px;
+    border-radius: 4px;
+    height: fit-content;
+}
+
+.contenido-inicio {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+}
+
+/* ── MAIN GENERAL ──────────────────────────────────────────────────────── */
+main {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    padding-bottom: 60px;
+}
+
+/* ── SECCIONES ─────────────────────────────────────────────────────────── */
+.section-titulo {
+    background-color: #003366;
+    color: white;
+    font-weight: bold;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.section {
+    background-color: #003366;
+    color: white;
+    font-weight: bold;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.seccion-documentos {
+    border: 2px solid #cc0000;
+    padding: 10px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}
+
+.seccion-mis-documentos {
+    border: 2px dashed #cc0000;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+/* ── INFO MENSAJE ──────────────────────────────────────────────────────── */
+.info-mensaje {
+    background-color: #e8f0f8;
+    border: 1px solid #aaaacc;
+    padding: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    border-radius: 3px;
+    color: #333366;
+}
+
+/* ── FILTRO ────────────────────────────────────────────────────────────── */
+.filtro-fila {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.filtro-fila label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.filtro-fila select {
+    padding: 4px;
+    border: 1px solid #aaaaaa;
+}
+
+/* ── FORMULARIOS ───────────────────────────────────────────────────────── */
+.form {
+    background-color: #f2f2f2;
+    padding: 1em;
+    border-radius: 8px;
+    margin: 16px auto;
+}
+
+.form-grupo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.label {
+    width: 160px;
+    font-weight: bold;
+    font-size: 13px;
+    color: #333333;
+    padding: 4px;
+}
+
+.field {
+    padding: 4px;
+}
+
+.field input {
+    padding: 4px 8px;
+    border: 1px solid #aaaaaa;
+    border-radius: 3px;
+    width: 200px;
+}
+
+.field input:hover {
+    background-color: #d8e8f8;
+}
+
+/* ── BOTONES ───────────────────────────────────────────────────────────── */
+.button {
+    padding: 5px 14px;
+    background-color: #003366;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.button:hover {
+    background-color: #0055aa;
+}
+
+/* ── TABLAS ────────────────────────────────────────────────────────────── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+table th {
+    background-color: #003366;
+    color: white;
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #dddddd;
+}
+
+table tr:nth-child(even) td {
+    background-color: #f0f4f8;
+}
+
+table tr:hover td {
+    background-color: #ddeeff;
+}
+
+/* Total al final de la tabla */
+.total-general {
+    color: #cc0000;
+    font-size: 15px;
+}
+
+/* ── TEXTOS DE INICIO ──────────────────────────────────────────────────── */
+.titulo-seccion {
+    text-align: center;
+    font-size: 15px;
+}
+
+.bienvenida {
+    text-align: center;
+    color: #003399;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.info-bloque {
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.info-bloque h3 {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.info-bloque ul {
+    padding-left: 20px;
+}
+
+.info-bloque li {
+    margin-bottom: 6px;
+}
+
+/* ── ANCHOS UTILITARIOS ────────────────────────────────────────────────── */
+.w25 { width: 25%; }
+.w50 { width: 50%; }
+.w75 { width: 75%; }
+.w100 { width: 100%; }
+
+/* ── ERRORES ───────────────────────────────────────────────────────────── */
+.error p {
+    color: red;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+span.error {
+    color: red;
+    font-size: 12px;
+    padding-left: 8px;
+}
+
+/* ── IMÁGENES BOTÓN AGREGAR ────────────────────────────────────────────── */
+table td img {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+table td a {
+    text-decoration: none;
+}
